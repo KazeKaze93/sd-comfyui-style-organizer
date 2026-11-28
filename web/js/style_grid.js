@@ -649,6 +649,40 @@ function legacyPresentStyles(node) {
     return subsumePresent(collapsed, styleKeysOf);
 }
 
+/**
+ * Hand-typed text: catalog styles now wholly in the node text join its ledger, as
+ * if applied from the panel. Same picking as legacyPresentStyles (one row per
+ * content, active source preferred, subsumed), also against the present ledger.
+ * Returns true when the ledger changed.
+ */
+function adoptTypedStyles(node) {
+    const byKey = appliedByNode.get(node);
+    if (!byKey) return false;
+    if (!allStylesCache.length) {
+        ensureCatalogLoaded();
+        return false;
+    }
+    const { text, neg } = getTextWidgets(node);
+    const currentText = text ? text.value || "" : "";
+    const currentNeg = neg ? neg.value || "" : "";
+    const present = [...byKey.values()].filter((e) => styleIsPresent(currentText, currentNeg, e));
+    const recorded = (s) => byKey.has(styleKey(s.name, s.source_file))
+        || present.some((e) => e.name === s.name && sameStyleContent(e, s));
+    // A bare {prompt} template matches any non-empty text: nothing to recognise.
+    const bareWrap = (tpl) => tpl.includes("{prompt}") && !tpl.replace("{prompt}", "").replace(/[\s,]/g, "");
+    const found = allStylesCache.filter(
+        (s) => !bareWrap(s.prompt || "") && !bareWrap(s.negative_prompt || "")
+            && !recorded(s) && styleIsPresent(currentText, currentNeg, s),
+    );
+    if (!found.length) return false;
+    const activeW = node.widgets?.find((w) => w.name === "active_source");
+    const collapsed = collapsePresentStyles(found, activeW ? String(activeW.value || "") : "");
+    const adopted = subsumePresent([...collapsed, ...present], styleKeysOf)
+        .filter((s) => collapsed.includes(s));
+    for (const s of adopted) byKey.set(styleKey(s.name, s.source_file), ledgerEntryOf(s));
+    return adopted.length > 0;
+}
+
 function ledgerEntryOf(s) {
     return {
         name: s.name,
@@ -974,6 +1008,7 @@ function hookChipInputs(node, state) {
             state.timer = setTimeout(() => {
                 state.timer = 0;
                 const before = state.signature;
+                if (adoptTypedStyles(node)) node.graph?.setDirtyCanvas(true, true);
                 refreshNodeChips(node);
                 // The open panel's tray shows the same styles and wildcards. Only on a
                 // change: SG_CLEAR_SELECTION also resets dismissed conflicts in the panel.
