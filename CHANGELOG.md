@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.0.18 - 2026-11-29
+
+### Added
+
+- **Typed styles become chips:** type or paste a style's whole text, positive and negative, into the node and it shows as applied, on the node and in the panel, like a style applied from the panel. Before, only nodes from workflows of older versions picked styles up from their text. One style per identical text, the active source preferred; a match that is part of a larger one is left out.
+
+### Changed
+
+- **Wildcard chips for one style** in the panel tray show its name: `accessory: Bangles Stacked` instead of `accessory (1)`.
+
+### Fixed
+
+- **Panel tray after hand edits:** typing in the node's text fields updated the chips on the node but not the tray of the open panel.
+
+Compatibility: node inputs and outputs are unchanged and existing workflows load as before. Styles picked up from typed text are recorded on the node (`sg_applied`) and saved with the workflow, single-tag styles included (Girl, whose prompt is `1girl`, shows whenever `1girl` is in the text).
+
 ## 0.0.17 - 2026-11-23
 
 ### Added
