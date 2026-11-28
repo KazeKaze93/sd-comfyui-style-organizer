@@ -973,7 +973,11 @@ function hookChipInputs(node, state) {
             clearTimeout(state.timer);
             state.timer = setTimeout(() => {
                 state.timer = 0;
+                const before = state.signature;
                 refreshNodeChips(node);
+                // The open panel's tray shows the same styles and wildcards. Only on a
+                // change: SG_CLEAR_SELECTION also resets dismissed conflicts in the panel.
+                if (state.signature !== before) syncPanelForNode(node);
             }, CHIP_INPUT_DEBOUNCE_MS);
         };
         el.addEventListener("input", onInput);
