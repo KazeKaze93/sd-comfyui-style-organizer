@@ -55,7 +55,7 @@ function loadNamed(named: Record<string, unknown>): unknown[] {
   return finishLoad(widgets)
 }
 
-const TEXT = ['{sgd:accessory:Anklet,Armband,Backpack}', 'lowres', 'styles_nsfw_core.csv']
+const TEXT = ['{sgd:accessory:Anklet,Armband,Backpack}', 'lowres', 'styles_core.csv']
 
 describe('repairRestoredWidgets on workflows saved by older versions', () => {
   it('before the deck inputs: the button null lands on deck_seed', () => {
