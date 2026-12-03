@@ -35,5 +35,7 @@ Keep the file names: `README.md` links them.
 | `import-export-menu.png` | ⋯ More menu |
 | `search-autocomplete.png` | Search with suggestions |
 | `tile-expand.png` | A long name shown whole on hover |
+| `prompt-tooltip.png` | Prompt card on a grid tile (Show prompt on hover on) |
+| `prompt-tooltip-gallery.png` | Prompt card under a gallery tile |
 | `gallery-view.png` | Gallery view with previews |
 | `fullscreen-mode.png` | The panel in fullscreen |

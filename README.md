@@ -11,6 +11,7 @@ Searchable, categorized visual card grid for browsing and applying prompt styles
 - Search and category filtering across your style packs
 - Chips on the node: every style and wildcard applied to a Style Grid node shows as a chip on the node itself (see **Chips on the node**)
 - Grid tiles keep long names on one line; hovering a tile, or reaching it with Tab or the arrow keys, shows the whole name
+- Optional prompt preview on hover (off by default; below 800 px the switch is in the ⋯ More menu)
 - Multi-select with conflict detection (per-pair **Remove** / **Keep both**)
 - Grid and Gallery views; the gallery shows each style's preview image
 - Favorites, saved on the server (`user/style_grid/favorites.json`)
@@ -134,6 +135,7 @@ shrinks with the row; a height you set by resizing the node is kept.
 ## Working with styles
 
 **Header** (one row): source filter, search, the **Grid / Gallery** toggle,
+**Show prompt on hover** (in ⋯ More when the panel is narrower than 800 px),
 **Clear prompts and selection**, **New style** (needs a writable CSV
 source), **⋯ More** (Import / Export…, Backup & restore…), fullscreen and
 close. Toolbar tooltips open on hover or Tab focus.
@@ -158,6 +160,22 @@ to the tile underneath. The gallery and the **Pick styles…** slice mode do
 not expand tiles.
 
 ![Expanded tile name](docs/screenshots/tile-expand.png)
+
+**Prompt on hover (optional):** turn on **Show prompt on hover**
+(speech-bubble icon in the header, off by default; remembered in this
+browser). When the panel is narrower than 800 px the switch is a checkbox
+item in the **⋯ More** menu instead. Resting on a tile, or reaching it with
+Tab or the arrow keys, then shows a small card after a short delay: the
+style's name, its pack, the start of its prompt and, in red, the start of its
+negative prompt. Moving to the next tile right away shows its card at once.
+In the gallery the card opens under the tile. Escape hides the card first;
+the next Escape closes the panel. Styles with an empty prompt and negative
+show no card.
+
+![Prompt card on hover in the grid](docs/screenshots/prompt-tooltip.png)
+
+![Prompt card under a gallery tile](docs/screenshots/prompt-tooltip-gallery.png)
+
 Right-click a style card (or press Shift+F10) for Select/Deselect,
 Add/Remove favorites, Copy prompt, Edit…, Duplicate, Move to category…,
 Upload preview…, Remove preview (when one exists) and Delete…. In the
