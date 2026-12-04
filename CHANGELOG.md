@@ -1,10 +1,16 @@
 # Changelog
 
-## Unreleased
+## 0.0.19 - 2026-12-04
 
 ### Added
 
 - **Prompt on hover** ([#109](https://github.com/KazeKaze93/sd-webui-style-organizer/issues/109)): a **Show prompt on hover** switch in the panel header, off by default (below 800 px it is a checkbox item in the **⋯ More** menu). When on, resting on a tile (or reaching it with the keyboard) shows a card with the style's name, pack, the start of its prompt and of its negative prompt; in the gallery it opens under the tile. Escape hides the card before it closes the panel. The choice is remembered in this browser.
+
+### Fixed
+
+- **Keys in the style editor** ([sd-webui-style-organizer#114](https://github.com/KazeKaze93/sd-webui-style-organizer/issues/114)): pressing Space while editing a style toggled a style's selection in the grid, and the arrow, Home and End keys did not move the text cursor in the editor fields. Keys typed in the editor no longer reach the grid's keyboard navigation.
+
+Compatibility: node inputs and outputs are unchanged and existing workflows load as before.
 
 ## 0.0.18 - 2026-11-29
 
